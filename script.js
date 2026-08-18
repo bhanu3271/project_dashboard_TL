@@ -1,5 +1,7 @@
+
 const API_URL =
     "https://script.google.com/macros/s/AKfycbxer2kl8VqDKe2Y4WEAh9omokaBO7FysoHOtkFapufFdi0ZkkyT9QfXwV-d74OXN-Tm-w/exec";
+
 
 // ============================================================
 // ROLE
@@ -22,42 +24,59 @@ async function loadData() {
 
     try {
 
-        const response = await fetch(API_URL);
+        const response =
+            await fetch(API_URL);
+
 
         if (!response.ok) {
+
             throw new Error(
                 "Unable to connect to Google Apps Script."
             );
         }
 
-        const result = await response.json();
+
+        const result =
+            await response.json();
+
 
         if (!result.success) {
+
             throw new Error(
                 result.error || "API error"
             );
         }
 
-        allData = result.data || [];
+
+        allData =
+            result.data || [];
+
 
         populateProgramFilter();
+
         populateBatchFilter();
+
         populateCurrentTermFilter();
 
+
         applyFilters();
+
 
     } catch (error) {
 
         console.error(error);
+
 
         showError(
             "Unable to load dashboard data. " +
             error.message
         );
 
+
     } finally {
 
         showLoading(false);
+
     }
 }
 
@@ -69,40 +88,70 @@ async function loadData() {
 function populateProgramFilter() {
 
     const select =
-        document.getElementById("programFilter");
+        document.getElementById(
+            "programFilter"
+        );
+
 
     if (!select) return;
 
-    const currentValue = select.value;
+
+    const currentValue =
+        select.value;
+
 
     const programs = [
         ...new Set(
             allData
-                .map(row =>
-                    String(
-                        row["Program"] || ""
-                    ).trim()
+                .map(
+                    row =>
+                        String(
+                            row["Program"] || ""
+                        ).trim()
                 )
                 .filter(Boolean)
         )
     ].sort();
 
+
     select.innerHTML =
         '<option value="All">All Programs</option>';
 
-    programs.forEach(program => {
 
-        const option =
-            document.createElement("option");
+    programs.forEach(
+        program => {
 
-        option.value = program;
-        option.textContent = program;
+            const option =
+                document.createElement(
+                    "option"
+                );
 
-        select.appendChild(option);
-    });
 
-    if (programs.includes(currentValue)) {
-        select.value = currentValue;
+            option.value =
+                program;
+
+
+            option.textContent =
+                program;
+
+
+            select.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+    if (
+        programs.includes(
+            currentValue
+        )
+    ) {
+
+        select.value =
+            currentValue;
+
     }
 }
 
@@ -114,40 +163,70 @@ function populateProgramFilter() {
 function populateBatchFilter() {
 
     const select =
-        document.getElementById("batchFilter");
+        document.getElementById(
+            "batchFilter"
+        );
+
 
     if (!select) return;
 
-    const currentValue = select.value;
+
+    const currentValue =
+        select.value;
+
 
     const batches = [
         ...new Set(
             allData
-                .map(row =>
-                    String(
-                        row["Batch"] || ""
-                    ).trim()
+                .map(
+                    row =>
+                        String(
+                            row["Batch"] || ""
+                        ).trim()
                 )
                 .filter(Boolean)
         )
     ].sort();
 
+
     select.innerHTML =
         '<option value="All">All Batches</option>';
 
-    batches.forEach(batch => {
 
-        const option =
-            document.createElement("option");
+    batches.forEach(
+        batch => {
 
-        option.value = batch;
-        option.textContent = batch;
+            const option =
+                document.createElement(
+                    "option"
+                );
 
-        select.appendChild(option);
-    });
 
-    if (batches.includes(currentValue)) {
-        select.value = currentValue;
+            option.value =
+                batch;
+
+
+            option.textContent =
+                batch;
+
+
+            select.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+    if (
+        batches.includes(
+            currentValue
+        )
+    ) {
+
+        select.value =
+            currentValue;
+
     }
 }
 
@@ -163,38 +242,66 @@ function populateCurrentTermFilter() {
             "currentTermFilter"
         );
 
+
     if (!select) return;
 
-    const currentValue = select.value;
+
+    const currentValue =
+        select.value;
+
 
     const terms = [
         ...new Set(
             allData
-                .map(row =>
-                    String(
-                        row["Current Term"] || ""
-                    ).trim()
+                .map(
+                    row =>
+                        String(
+                            row["Current Term"] || ""
+                        ).trim()
                 )
                 .filter(Boolean)
         )
     ];
 
+
     select.innerHTML =
         '<option value="All">All Current Term</option>';
 
-    terms.forEach(term => {
 
-        const option =
-            document.createElement("option");
+    terms.forEach(
+        term => {
 
-        option.value = term;
-        option.textContent = term;
+            const option =
+                document.createElement(
+                    "option"
+                );
 
-        select.appendChild(option);
-    });
 
-    if (terms.includes(currentValue)) {
-        select.value = currentValue;
+            option.value =
+                term;
+
+
+            option.textContent =
+                term;
+
+
+            select.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+    if (
+        terms.includes(
+            currentValue
+        )
+    ) {
+
+        select.value =
+            currentValue;
+
     }
 }
 
@@ -210,20 +317,24 @@ function applyFilters() {
             "searchInput"
         );
 
+
     const programFilter =
         document.getElementById(
             "programFilter"
         );
+
 
     const trackFilter =
         document.getElementById(
             "trackFilter"
         );
 
+
     const batchFilter =
         document.getElementById(
             "batchFilter"
         );
+
 
     const currentTermFilter =
         document.getElementById(
@@ -264,81 +375,114 @@ function applyFilters() {
 
 
     filteredData =
-        allData.filter(row => {
+        allData.filter(
+            row => {
 
-            const programValue =
-                String(
-                    row["Program"] || ""
-                ).trim();
+                // ----------------------------------------
+                // PROGRAM
+                // ----------------------------------------
 
-
-            const trackValue =
-                String(
-                    row["Track"] || ""
-                ).trim();
-
-
-            const batchValue =
-                String(
-                    row["Batch"] || ""
-                ).trim();
+                const programValue =
+                    String(
+                        row["Program"] || ""
+                    ).trim();
 
 
-            const currentTermValue =
-                String(
-                    row["Current Term"] || ""
-                ).trim();
+                const programMatch =
+                    program === "All" ||
+                    programValue === program;
 
 
-            const programMatch =
-                program === "All" ||
-                programValue === program;
+                // ----------------------------------------
+                // TRACK
+                // ----------------------------------------
+
+                const trackValue =
+                    String(
+                        row["Track"] || ""
+                    ).trim();
 
 
-            const trackMatch =
-                track === "All" ||
-                trackValue === track;
+                const trackMatch =
+                    track === "All" ||
+                    trackValue === track;
 
 
-            const batchMatch =
-                batch === "All" ||
-                batchValue === batch;
+                // ----------------------------------------
+                // BATCH
+                // ----------------------------------------
+
+                const batchValue =
+                    String(
+                        row["Batch"] || ""
+                    ).trim();
 
 
-            const currentTermMatch =
-                currentTerm === "All" ||
-                currentTermValue === currentTerm;
+                const batchMatch =
+                    batch === "All" ||
+                    batchValue === batch;
 
 
-            const rollNo =
-                String(
-                    row["Roll No"] ||
-                    row["Roll no"] ||
-                    row["Roll"] ||
-                    ""
-                ).toLowerCase();
+                // ----------------------------------------
+                // CURRENT TERM
+                // ----------------------------------------
+
+                const currentTermValue =
+                    String(
+                        row["Current Term"] || ""
+                    ).trim();
 
 
-            const email =
-                String(
-                    row["Email"] || ""
-                ).toLowerCase();
+                const currentTermMatch =
+                    currentTerm === "All" ||
+                    currentTermValue === currentTerm;
 
 
-            const searchMatch =
-                search === "" ||
-                rollNo.includes(search) ||
-                email.includes(search);
+                // ----------------------------------------
+                // ROLL NUMBER
+                // ----------------------------------------
+
+                const rollNo =
+                    String(
+                        row["Roll No"] ||
+                        row["Roll no"] ||
+                        row["Roll"] ||
+                        ""
+                    ).toLowerCase();
 
 
-            return (
-                programMatch &&
-                trackMatch &&
-                batchMatch &&
-                currentTermMatch &&
-                searchMatch
-            );
-        });
+                // ----------------------------------------
+                // EMAIL
+                // Email is NOT displayed in table,
+                // but is still available for searching.
+                // ----------------------------------------
+
+                const email =
+                    String(
+                        row["Email"] || ""
+                    ).toLowerCase();
+
+
+                // ----------------------------------------
+                // SEARCH
+                // ----------------------------------------
+
+                const searchMatch =
+                    search === "" ||
+                    rollNo.includes(search) ||
+                    email.includes(search);
+
+
+                return (
+                    programMatch &&
+                    trackMatch &&
+                    batchMatch &&
+                    currentTermMatch &&
+                    searchMatch
+                );
+
+            }
+        );
 
 
     updateDashboard();
@@ -374,7 +518,8 @@ function updateCards() {
             row =>
                 String(
                     row["Track"] || ""
-                ).trim() === "Track 1"
+                ).trim() ===
+                "Track 1"
         ).length;
 
 
@@ -383,7 +528,8 @@ function updateCards() {
             row =>
                 String(
                     row["Track"] || ""
-                ).trim() === "Track 2"
+                ).trim() ===
+                "Track 2"
         ).length;
 
 
@@ -403,7 +549,10 @@ function updateCards() {
             ? 0
             : Math.round(
                 filteredData.reduce(
-                    (sum, row) => {
+                    (
+                        sum,
+                        row
+                    ) => {
 
                         return (
                             sum +
@@ -467,7 +616,10 @@ function updateProgress() {
 
 
     steps.forEach(
-        (step, index) => {
+        (
+            step,
+            index
+        ) => {
 
             if (
                 filteredData.length === 0
@@ -488,8 +640,8 @@ function updateProgress() {
                         String(
                             row[step] || ""
                         )
-                        .trim()
-                        .toLowerCase() ===
+                            .trim()
+                            .toLowerCase() ===
                         "completed"
                 ).length;
 
@@ -507,6 +659,7 @@ function updateProgress() {
                 index + 1,
                 percent
             );
+
         }
     );
 }
@@ -537,6 +690,7 @@ function setProgress(
 
         percentElement.textContent =
             percent + "%";
+
     }
 
 
@@ -544,12 +698,16 @@ function setProgress(
 
         barElement.style.width =
             percent + "%";
+
     }
 }
 
 
 // ============================================================
 // TABLE
+// ============================================================
+// Email ID is intentionally NOT displayed.
+// Email is still searchable through applyFilters().
 // ============================================================
 
 function updateTable() {
@@ -566,119 +724,132 @@ function updateTable() {
     tbody.innerHTML = "";
 
 
-    filteredData.forEach(row => {
+    filteredData.forEach(
+        row => {
 
-        const tr =
-            document.createElement("tr");
-
-
-        const rollNo =
-            row["Roll No"] ||
-            row["Roll no"] ||
-            row["Roll"] ||
-            "";
+            const tr =
+                document.createElement(
+                    "tr"
+                );
 
 
-        const email =
-            row["Email"] || "";
+            const rollNo =
+                row["Roll No"] ||
+                row["Roll no"] ||
+                row["Roll"] ||
+                "";
 
 
-        const program =
-            row["Program"] || "";
+            const program =
+                row["Program"] || "";
 
 
-        const batch =
-            row["Batch"] || "";
+            const batch =
+                row["Batch"] || "";
 
 
-        const currentTerm =
-            row["Current Term"] || "";
+            const currentTerm =
+                row["Current Term"] || "";
 
 
-        const track =
-            row["Track"] || "";
+            const track =
+                row["Track"] || "";
 
 
-        const evaluationStatus =
-            row["Evaluation Status"] || "";
+            const evaluationStatus =
+                row["Evaluation Status"] ||
+                "";
 
 
-        const overall =
-            row["Overall %"] ??
-            row["Overall"] ??
-            0;
+            const overall =
+                row["Overall %"] ??
+                row["Overall"] ??
+                0;
 
 
-        tr.innerHTML = `
+            tr.innerHTML = `
 
-            <td>
-                ${escapeHTML(rollNo)}
-            </td>
+                <td>
+                    ${escapeHTML(
+                        rollNo
+                    )}
+                </td>
 
-            <td>
-                ${escapeHTML(email)}
-            </td>
+                <td>
+                    ${escapeHTML(
+                        program
+                    )}
+                </td>
 
-            <td>
-                ${escapeHTML(program)}
-            </td>
+                <td>
+                    ${escapeHTML(
+                        batch
+                    )}
+                </td>
 
-            <td>
-                ${escapeHTML(batch)}
-            </td>
+                <td>
+                    ${escapeHTML(
+                        currentTerm
+                    )}
+                </td>
 
-            <td>
-                ${escapeHTML(currentTerm)}
-            </td>
+                <td>
+                    ${escapeHTML(
+                        track
+                    )}
+                </td>
 
-            <td>
-                ${escapeHTML(track)}
-            </td>
-
-            ${statusCell(
-                row["Step 1"]
-            )}
-
-            ${statusCell(
-                row["Step 2"]
-            )}
-
-            ${statusCell(
-                row["Step 3"]
-            )}
-
-            ${statusCell(
-                row["Step 4"]
-            )}
-
-            ${statusCell(
-                row["Step 5"]
-            )}
-
-            <td>
-                ${evaluationStatusCell(
-                    evaluationStatus
+                ${statusCell(
+                    row["Step 1"]
                 )}
-            </td>
 
-            <td class="overall">
-                ${escapeHTML(
-                    String(overall)
-                )}%
-            </td>
+                ${statusCell(
+                    row["Step 2"]
+                )}
 
-        `;
+                ${statusCell(
+                    row["Step 3"]
+                )}
+
+                ${statusCell(
+                    row["Step 4"]
+                )}
+
+                ${statusCell(
+                    row["Step 5"]
+                )}
+
+                <td>
+                    ${evaluationStatusCell(
+                        evaluationStatus
+                    )}
+                </td>
+
+                <td class="overall">
+                    ${escapeHTML(
+                        String(
+                            overall
+                        )
+                    )}%
+                </td>
+
+            `;
 
 
-        tbody.appendChild(tr);
-    });
+            tbody.appendChild(
+                tr
+            );
+
+        }
+    );
 
 
     setText(
         "resultCount",
         formatNumber(
             filteredData.length
-        ) + " learners"
+        ) +
+        " learners"
     );
 }
 
@@ -687,7 +858,9 @@ function updateTable() {
 // STEP STATUS CELL
 // ============================================================
 
-function statusCell(value) {
+function statusCell(
+    value
+) {
 
     const status =
         String(
@@ -716,6 +889,7 @@ function statusCell(value) {
 
         className =
             "pending";
+
     }
 
 
@@ -735,7 +909,9 @@ function statusCell(value) {
 // EVALUATION STATUS CELL
 // ============================================================
 
-function evaluationStatusCell(value) {
+function evaluationStatusCell(
+    value
+) {
 
     const status =
         String(
@@ -775,12 +951,15 @@ function evaluationStatusCell(value) {
 
         className =
             "pending";
+
     }
 
 
     return `
         <span class="status ${className}">
-            ${escapeHTML(status)}
+            ${escapeHTML(
+                status
+            )}
         </span>
     `;
 }
@@ -795,7 +974,9 @@ function downloadCSV(
     filename
 ) {
 
-    if (!data.length) {
+    if (
+        !data.length
+    ) {
 
         alert(
             "No data available to download."
@@ -813,11 +994,13 @@ function downloadCSV(
 
     const rows = [
         headers,
+
         ...data.map(
             row =>
                 headers.map(
                     header =>
-                        row[header] ?? ""
+                        row[header] ??
+                        ""
                 )
         )
     ];
@@ -830,7 +1013,9 @@ function downloadCSV(
                     row
                         .map(
                             value =>
-                                csvEscape(value)
+                                csvEscape(
+                                    value
+                                )
                         )
                         .join(",")
             )
@@ -890,7 +1075,9 @@ function downloadCSV(
 // CSV ESCAPE
 // ============================================================
 
-function csvEscape(value) {
+function csvEscape(
+    value
+) {
 
     const text =
         String(
@@ -913,6 +1100,7 @@ function csvEscape(value) {
             ) +
             '"'
         );
+
     }
 
 
@@ -926,7 +1114,8 @@ function csvEscape(value) {
 
 function setupDownloadButtons() {
 
-    // TL has download access
+    // TL has download access.
+
 
     const downloadAll =
         document.getElementById(
@@ -946,7 +1135,9 @@ function setupDownloadButtons() {
         );
 
 
+    // --------------------------------------------------------
     // DOWNLOAD ALL
+    // --------------------------------------------------------
 
     if (downloadAll) {
 
@@ -958,12 +1149,16 @@ function setupDownloadButtons() {
                     filteredData,
                     "Project_Dashboard_All.csv"
                 );
+
             }
         );
+
     }
 
 
+    // --------------------------------------------------------
     // DOWNLOAD TRACK 1
+    // --------------------------------------------------------
 
     if (downloadTrack1) {
 
@@ -975,7 +1170,8 @@ function setupDownloadButtons() {
                     filteredData.filter(
                         row =>
                             String(
-                                row["Track"] || ""
+                                row["Track"] ||
+                                ""
                             ).trim() ===
                             "Track 1"
                     );
@@ -985,12 +1181,16 @@ function setupDownloadButtons() {
                     data,
                     "Project_Dashboard_Track_1.csv"
                 );
+
             }
         );
+
     }
 
 
+    // --------------------------------------------------------
     // DOWNLOAD TRACK 2
+    // --------------------------------------------------------
 
     if (downloadTrack2) {
 
@@ -1002,7 +1202,8 @@ function setupDownloadButtons() {
                     filteredData.filter(
                         row =>
                             String(
-                                row["Track"] || ""
+                                row["Track"] ||
+                                ""
                             ).trim() ===
                             "Track 2"
                     );
@@ -1012,8 +1213,10 @@ function setupDownloadButtons() {
                     data,
                     "Project_Dashboard_Track_2.csv"
                 );
+
             }
         );
+
     }
 }
 
@@ -1060,7 +1263,9 @@ function setupFilterEvents() {
         );
 
 
+    // --------------------------------------------------------
     // SEARCH
+    // --------------------------------------------------------
 
     if (searchInput) {
 
@@ -1068,10 +1273,13 @@ function setupFilterEvents() {
             "input",
             applyFilters
         );
+
     }
 
 
+    // --------------------------------------------------------
     // PROGRAM
+    // --------------------------------------------------------
 
     if (programFilter) {
 
@@ -1079,10 +1287,13 @@ function setupFilterEvents() {
             "change",
             applyFilters
         );
+
     }
 
 
+    // --------------------------------------------------------
     // TRACK
+    // --------------------------------------------------------
 
     if (trackFilter) {
 
@@ -1090,10 +1301,13 @@ function setupFilterEvents() {
             "change",
             applyFilters
         );
+
     }
 
 
+    // --------------------------------------------------------
     // BATCH
+    // --------------------------------------------------------
 
     if (batchFilter) {
 
@@ -1101,10 +1315,13 @@ function setupFilterEvents() {
             "change",
             applyFilters
         );
+
     }
 
 
+    // --------------------------------------------------------
     // CURRENT TERM
+    // --------------------------------------------------------
 
     if (currentTermFilter) {
 
@@ -1112,10 +1329,13 @@ function setupFilterEvents() {
             "change",
             applyFilters
         );
+
     }
 
 
+    // --------------------------------------------------------
     // CLEAR FILTERS
+    // --------------------------------------------------------
 
     if (clearBtn) {
 
@@ -1124,28 +1344,50 @@ function setupFilterEvents() {
             () => {
 
                 if (searchInput) {
-                    searchInput.value = "";
+
+                    searchInput.value =
+                        "";
+
                 }
+
 
                 if (programFilter) {
-                    programFilter.value = "All";
+
+                    programFilter.value =
+                        "All";
+
                 }
+
 
                 if (trackFilter) {
-                    trackFilter.value = "All";
+
+                    trackFilter.value =
+                        "All";
+
                 }
+
 
                 if (batchFilter) {
-                    batchFilter.value = "All";
+
+                    batchFilter.value =
+                        "All";
+
                 }
+
 
                 if (currentTermFilter) {
-                    currentTermFilter.value = "All";
+
+                    currentTermFilter.value =
+                        "All";
+
                 }
 
+
                 applyFilters();
+
             }
         );
+
     }
 }
 
@@ -1154,7 +1396,9 @@ function setupFilterEvents() {
 // HELPER - FORMAT NUMBER
 // ============================================================
 
-function formatNumber(number) {
+function formatNumber(
+    number
+) {
 
     return Number(
         number
@@ -1168,7 +1412,9 @@ function formatNumber(number) {
 // HELPER - ESCAPE HTML
 // ============================================================
 
-function escapeHTML(value) {
+function escapeHTML(
+    value
+) {
 
     return String(
         value ?? ""
@@ -1215,6 +1461,7 @@ function setText(
 
         element.textContent =
             value;
+
     }
 }
 
@@ -1223,7 +1470,9 @@ function setText(
 // LOADING
 // ============================================================
 
-function showLoading(show) {
+function showLoading(
+    show
+) {
 
     const element =
         document.getElementById(
@@ -1237,6 +1486,7 @@ function showLoading(show) {
             show
                 ? "flex"
                 : "none";
+
     }
 }
 
@@ -1245,7 +1495,9 @@ function showLoading(show) {
 // ERROR
 // ============================================================
 
-function showError(message) {
+function showError(
+    message
+) {
 
     const element =
         document.getElementById(
@@ -1281,6 +1533,7 @@ function hideError() {
 
         element.style.display =
             "none";
+
     }
 }
 
